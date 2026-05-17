@@ -1,8 +1,7 @@
 # copyfiles-now
+A fast zero runtime-dependency tool for copying files using glob patterns into  destination directory.
 
-A fast zero runtime-dependency file copier for copying files from glob patterns into a destination directory.
-
-It's API compatible with [`copyfiles`](https://www.npmjs.com/package/copyfiles), but 31.07x faster to start, 1.24x faster copying 5,000 files, uses 43.8x less memory in that copy benchmark, and has 0 runtime dependencies =D
+It's API compatible with [`copyfiles`](https://www.npmjs.com/package/copyfiles) but it uses 43.8x less memory, has 0 dependencies and it's 1.24x faster copying 5,000 files.
 
 ## Install
 
