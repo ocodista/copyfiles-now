@@ -1,29 +1,20 @@
 #!/usr/bin/env node
 'use strict';
 
-const { existsSync } = require('node:fs');
 const { spawnSync } = require('node:child_process');
-const { join } = require('node:path');
+const { basename } = require('node:path');
+const { findNativeBinary, missingBinaryMessage } = require('../lib/native.cjs');
 
-const packageRoot = join(__dirname, '..');
-const binaryName = process.platform === 'win32' ? 'copyfiles-now.exe' : 'copyfiles-now';
-const platformArch = `${process.platform}-${process.arch}`;
-
-const candidates = [
-  join(packageRoot, 'native', platformArch, binaryName),
-  join(packageRoot, 'target', 'release', binaryName),
-  join(packageRoot, 'target', 'debug', binaryName),
-];
-
-const binary = candidates.find((candidate) => existsSync(candidate));
+const binary = findNativeBinary();
 
 if (!binary) {
-  console.error('copyfiles-now: native binary not found.');
-  console.error('Run `npm run build:native` from the package root during alpha.');
+  console.error(missingBinaryMessage());
   process.exit(1);
 }
 
-const result = spawnSync(binary, process.argv.slice(2), { stdio: 'inherit' });
+const invokedAs = basename(process.argv[1] || 'copyfiles-now');
+const env = { ...process.env, COPYFILES_NOW_BIN_ALIAS: invokedAs };
+const result = spawnSync(binary, process.argv.slice(2), { stdio: 'inherit', env });
 
 if (result.error) {
   console.error(`copyfiles-now: failed to launch native binary: ${result.error.message}`);

@@ -1,7 +1,7 @@
 {
   "name": "copyfiles-now",
   "version": "0.1.0",
-  "description": "Ultra-fast native replacement for copyfiles",
+  "description": "Native replacement for copyfiles",
   "license": "MIT",
   "repository": {
     "type": "git",
@@ -13,15 +13,19 @@
   },
   "bin": {
     "copyfiles-now": "./bin/copyfiles-now.js",
-    "copyfiles": "./bin/copyfiles-now.js"
+    "copyfiles": "./bin/copyfiles-now.js",
+    "copyup": "./bin/copyfiles-now.js"
   },
   "files": [
     "bin",
+    "lib",
     "native",
     "src",
     "Cargo.toml",
     "Cargo.lock",
     "rust-toolchain.toml",
+    "index.cjs",
+    "index.d.ts",
     "README.md",
     "LICENSE"
   ],
@@ -29,7 +33,10 @@
     "build:native": "cargo build --release",
     "check:native": "cargo check",
     "bench": "bash bench/startup.sh",
-    "pack:dry": "npm pack --dry-run"
+    "pack:dry": "npm pack --dry-run",
+    "test:native": "cargo test",
+    "test:node": "node --test tests/*.test.cjs",
+    "test": "npm run test:native && npm run build:native && npm run test:node"
   },
   "keywords": [
     "copyfiles",
@@ -43,5 +50,18 @@
   },
   "publishConfig": {
     "access": "public"
+  },
+  "main": "./index.cjs",
+  "types": "./index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./index.d.ts",
+      "require": "./index.cjs",
+      "default": "./index.cjs"
+    },
+    "./package.json": "./package.json"
+  },
+  "devDependencies": {
+    "copyfiles": "2.4.1"
   }
 }
