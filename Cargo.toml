@@ -1,0 +1,17 @@
+[package]
+name = "copyfiles-now"
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+description = "Ultra-fast native replacement for copyfiles"
+repository = "https://github.com/ocodista/copyfiles-now"
+keywords = ["copyfiles", "copy", "filesystem", "glob", "rust"]
+categories = ["command-line-utilities", "development-tools"]
+
+[dependencies]
+clap = { version = "4.5", features = ["derive"] }
+
+[profile.release]
+lto = "thin"
+codegen-units = 1
+strip = "symbols"

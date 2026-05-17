@@ -1,0 +1,43 @@
+{
+  "name": "copyfiles-now",
+  "version": "0.1.0",
+  "description": "Ultra-fast native replacement for copyfiles",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ocodista/copyfiles-now.git"
+  },
+  "homepage": "https://github.com/ocodista/copyfiles-now#readme",
+  "bugs": {
+    "url": "https://github.com/ocodista/copyfiles-now/issues"
+  },
+  "bin": {
+    "copyfiles-now": "./bin/copyfiles-now.js",
+    "copyfiles": "./bin/copyfiles-now.js"
+  },
+  "files": [
+    "bin",
+    "native",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build:native": "cargo build --release",
+    "check:native": "cargo check",
+    "bench": "bash bench/startup.sh",
+    "pack:dry": "npm pack --dry-run"
+  },
+  "keywords": [
+    "copyfiles",
+    "copy",
+    "filesystem",
+    "glob",
+    "rust"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}
