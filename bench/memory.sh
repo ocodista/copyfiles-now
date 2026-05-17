@@ -6,5 +6,5 @@ ensure_native
 ensure_node_deps
 bash "$ROOT/bench/setup-fixtures.sh"
 
-measure_memory "original: copyfiles" "cd '$FIXTURES' && npm exec -- copyfiles --version"
+measure_memory "original: copyfiles" "'$FIXTURES/node_modules/.bin/copyfiles' --version"
 measure_memory "native: $PROJECT" "'$NATIVE' --version"
