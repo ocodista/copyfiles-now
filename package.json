@@ -1,6 +1,6 @@
 {
   "name": "copyfiles-now",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Native replacement for copyfiles",
   "license": "MIT",
   "repository": {
@@ -17,6 +17,7 @@
     "copyup": "./bin/copyfiles-now.js"
   },
   "files": [
+    "assets",
     "bin",
     "lib",
     "native",

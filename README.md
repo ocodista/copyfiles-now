@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="assets/copy-files-logo.jpeg" alt="copyfiles-now logo" width="180" />
+</p>
+
 # copyfiles-now
 A fast zero runtime-dependency tool for copying files using glob patterns into  destination directory.
 
