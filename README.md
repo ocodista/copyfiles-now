@@ -24,6 +24,14 @@ Replace the package, not your scripts:
 
 ## CLI
 
+Run without installing:
+
+```sh
+npx copyfiles-now 'src/**/*.css' dist
+```
+
+Run from your project scripts:
+
 ```sh
 copyfiles 'src/**/*.css' dist
 copyfiles -u 1 'src/assets/**/*' dist
