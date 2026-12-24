@@ -37,7 +37,8 @@
     "pack:dry": "npm pack --dry-run",
     "test:native": "cargo test",
     "test:node": "node --test tests/*.test.cjs",
-    "test": "npm run test:native && npm run build:native && npm run test:node"
+    "test": "npm run test:native && npm run build:native && npm run test:node",
+    "prepublishOnly": "node scripts/check-native.cjs"
   },
   "keywords": [
     "copyfiles",
